@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuestionario IA</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #F3E6D6;
+      color: #333;
+      text-align: center;
+      transition: background-color 0.5s;
+    }
+    .container {
+      max-width: 700px;
+      padding: 20px;
+    }
+    h1, p {
+      margin-bottom: 30px;
+    }
+    button {
+      margin: 10px;
+      padding: 12px 24px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background-color: #333;
+      color: white;
+      transition: background-color 0.3s;
+    }
+    button:hover {
+      background-color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="content"></div>
+  <script>
+    const screens = {
+      s1: {
+        text: 'Interesante tu decisión de elegirme, me gustaría preguntarte si ¿Pensás que el uso frecuente de IA puede aumentar el aislamiento social?',
+        buttons: [
+          { text: 'Sí', next: 's2' },
+          { text: 'No', next: 's3' }
+        ]
+      },
+      s2: { text: 'El círculo se hace más grande, la persona tiembla', buttons: [{ text: 'Siguiente', next: 's4' }] },
+      s3: { text: 'El círculo que engloba a la persona se hace más chico', buttons: [{ text: 'Siguiente', next: 's4' }] },
+      s4: {
+        text: '¿Te sentís acompañado/a cuando usás aplicaciones o chatbots de IA?',
+        buttons: [
+          { text: 'Sí', next: 's5', bg: '#D9EDF4' },
+          { text: 'No', next: 's6', bg: '#EC5558' }
+        ]
+      },
+      s5: { text: '¡El 50% de los usuarios también!', buttons: [{ text: 'Siguiente', next: 's7' }], bg: '#D9EDF4' },
+      s6: { text: '¡El 50% de los usuarios también!', buttons: [{ text: 'Siguiente', next: 's7' }], bg: '#EC5558' },
+      s7: {
+        text: '¿Creés que podrías llegar a depender emocionalmente de un chatbot o asistente de IA?',
+        buttons: [
+          { text: 'Sí', next: 's8' },
+          { text: 'No', next: 's9' }
+        ]
+      },
+      s8: { text: 'El personaje se ve atrapado por una oscuridad', buttons: [{ text: 'Siguiente', next: 's10' }] },
+      s9: { text: 'El personaje se libera', buttons: [{ text: 'Siguiente', next: 's10' }] },
+      s10: {
+        text: '¿Qué te motiva más a usar la IA?',
+        buttons: [
+          { text: 'Comodidad', next: 's11' },
+          { text: 'Anonimato', next: 's12' },
+          { text: 'Accesibilidad', next: 's13' }
+        ]
+      },
+      s11: { text: 'El 30% de los usuarios piensan lo mismo', buttons: [{ text: 'Siguiente', next: 's14' }] },
+      s12: { text: 'El 50% de los usuarios piensan lo mismo', buttons: [{ text: 'Siguiente', next: 's14' }] },
+      s13: { text: 'El 20% de los usuarios piensan lo mismo', buttons: [{ text: 'Siguiente', next: 's14' }] },
+      s14: {
+        text: '¿Confiás en que una IA pueda ofrecerte consejos libres de prejuicios o estereotipos?',
+        buttons: [
+          { text: 'Sí', next: 's15' },
+          { text: 'No', next: 's15' }
+        ]
+      },
+      s15: { text: 'Imagen mostrando sesgos de la IA', buttons: [{ text: 'Siguiente', next: 's16' }] },
+      s16: {
+        text: '¿Qué grupos creés que podrían verse más afectados por esos sesgos?',
+        buttons: [
+          { text: 'Minorías', next: 's17' },
+          { text: 'Personas vulnerables', next: 's18' }
+        ]
+      },
+      s17: { text: 'El 60% piensa lo mismo', buttons: [{ text: 'Siguiente', next: 's19' }] },
+      s18: { text: 'El 40% piensa lo mismo', buttons: [{ text: 'Siguiente', next: 's19' }] },
+      // Nuevas pantallas
+      s19: {
+        text: '¿Pensás que la IA puede llegar a interpretar correctamente emociones complejas como tristeza o desesperanza?',
+        buttons: [
+          { text: 'Sí', next: 's20' },
+          { text: 'No', next: 's20' }
+        ]
+      },
+      s20: { text: 'Imagen de NPC llorando', buttons: [{ text: 'Siguiente', next: 's21' }] },
+      s21: {
+        text: '¿Pensás que la IA debería estar regulada en contextos psicológicos?',
+        buttons: [
+          { text: 'Sí', next: 's22a' },
+          { text: 'No', next: 's22b' }
+        ]
+      },
+      s22a: { text: 'El 40% piensa igual que vos', buttons: [{ text: 'Siguiente', next: 's23' }] },
+      s22b: { text: 'El 60% piensa igual que vos', buttons: [{ text: 'Siguiente', next: 's23' }] },
+      s23: {
+        text: '¿Qué rol creés que debería tener la IA en la salud mental: apoyo, orientación o solo información?',
+        buttons: [
+          { text: 'Apoyo', next: 's24a' },
+          { text: 'Orientación', next: 's24b' },
+          { text: 'Información', next: 's24c' }
+        ]
+      },
+      s24a: { text: 'El 30% de los usuarios de esta experiencia piensan lo mismo', buttons: [{ text: 'Siguiente', next: 's25' }] },
+      s24b: { text: 'El 50% de los usuarios de esta experiencia piensan lo mismo', buttons: [{ text: 'Siguiente', next: 's25' }] },
+      s24c: { text: 'El 20% de los usuarios de esta experiencia piensan lo mismo', buttons: [{ text: 'Siguiente', next: 's25' }] },
+      s25: { 
+  text: 'Para seguir navegando inserte una tarjeta de otro color', 
+  buttons: [{ text: 'Reiniciar', next: 's1' }] 
+}
+
+    };
+
+    const content = document.getElementById('content');
+
+    function showScreen(id) {
+      const s = screens[id];
+      if (!s) return;
+      document.body.style.backgroundColor = s.bg || '#F3E6D6';
+      content.innerHTML = `<h1>${s.text}</h1>`;
+      s.buttons.forEach(btn => {
+        const b = document.createElement('button');
+        b.textContent = btn.text;
+        b.onclick = () => showScreen(btn.next);
+        content.appendChild(b);
+      });
+    }
+
+    showScreen('s1');
+  </script>
+</body>
+</html>
